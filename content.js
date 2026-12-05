@@ -83,6 +83,31 @@ window.SITE = {
     // },
   ],
 
+  // Sport i wyniki zawodów.
+  sport: {
+  "title": "Competitive athletics — Legia Warsaw",
+  "period": "2025–2026",
+  "summary": "I represented Legia Warsaw in sprint events, competing in the 60-metre race at the Polish Indoor Championships in two consecutive years: U18 in 2025 and U20 in 2026.",
+  "highlights": [
+    "26th in the 60 m at the Polish U18 Indoor Championships in Wrocław (2025), with a time of 7.39 s.",
+    "Competed at the Polish U20 Indoor Championships in Rzeszów (2026)."
+  ],
+  "links": [
+    {
+      "label": "2025 national championships — Legionisci.com (in Polish)",
+      "url": "https://legionisci.com/news/99322/urbaniak-26-w-biegu-na-60m-w-mp-u-18"
+    },
+    {
+      "label": "2026 national championships — Legionisci.com (in Polish)",
+      "url": "https://legionisci.com/news/104011/igor-urbaniak-na-mp-u-20-na-60m"
+    },
+    {
+      "label": "Athlete profile and results (in Polish)",
+      "url": "https://polatleci.pl/zawodnicy/igor-urbaniak-2008-165117"
+    }
+  ]
+},
+
   // Doświadczenie: praca, wolontariat, szkoła, konkursy, wymiany.
   experience: [
     // TODO: dodaj swoje doświadczenia, np.:
