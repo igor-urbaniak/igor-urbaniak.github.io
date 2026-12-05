@@ -15,6 +15,7 @@
   document.title = site.name ? `${site.name}, portfolio` : "Portfolio";
 
   document.getElementById("brand").textContent = site.name || "";
+  if(document.body.dataset.project) document.getElementById("brand").href="index.html#projects";
   document.getElementById("name").textContent = site.name || "";
   document.getElementById("tagline").textContent = site.tagline || "";
 
@@ -26,7 +27,7 @@
 
   const sections = [];
 
-  if (has(site.about)) {
+  if (!document.body.dataset.project && has(site.about)) {
     sections.push({
       id: "about",
       title: "About",
@@ -38,10 +39,10 @@
     sections.push({
       id: "projects",
       title: "Projects",
-      html: site.projects
+      html: site.projects.filter(p => !document.body.dataset.project || p.page === "zbozowa.html")
         .map(
           (p) => `
-        <article class="card">
+        <article class="card ${p.page === "airtime.html" ? "research-card" : "coffee-card"}">
           ${has(p.image) ? `<img class="card-image" src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ""}
           <div class="card-body">
             <div class="card-head">
@@ -50,13 +51,14 @@
             </div>
             ${has(p.role) ? `<p class="role">${esc(p.role)}</p>` : ""}
             ${has(p.summary) ? `<p>${esc(p.summary)}</p>` : ""}
-            ${has(p.highlights) ? `<ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+            ${!document.body.dataset.project && p.page ? `<p><a href="${esc(p.page)}">Explore project →</a></p>` : ""}
+            ${(!p.page || document.body.dataset.project) && has(p.highlights) ? `<ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
             ${has(p.tags) ? `<p class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
-            ${has(p.gallery) ? `<div class="gallery">${p.gallery
+            ${(!p.page || document.body.dataset.project) && has(p.gallery) ? `<div class="gallery">${p.gallery
               .filter((g) => g && g.src)
               .map((g) => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption || p.title)}" loading="lazy">${has(g.caption) ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`)
               .join("")}</div>` : ""}
-            ${has(p.links) ? `<p class="links">${linkList(p.links)}</p>` : ""}
+            ${(!p.page || document.body.dataset.project) && has(p.links) ? `<p class="links">${linkList(p.links)}</p>` : ""}
           </div>
         </article>`
         )
@@ -64,7 +66,7 @@
     });
   }
 
-  if (has(site.experience)) {
+  if (!document.body.dataset.project && has(site.experience)) {
     sections.push({
       id: "experience",
       title: "Experience",
@@ -83,7 +85,7 @@
     });
   }
 
-  if (has(site.skills) || has(site.languages)) {
+  if (!document.body.dataset.project && (has(site.skills) || has(site.languages))) {
     const skills = (site.skills || [])
       .map((s) => `<div class="skill-group"><h3>${esc(s.group)}</h3><p class="tags">${(s.items || []).map((i) => `<span>${esc(i)}</span>`).join("")}</p></div>`)
       .join("");
