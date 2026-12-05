@@ -13,8 +13,7 @@ ask for safely, show them the result, and publish it.
   not an application essay. Keep it neutral and reusable.
 - The site is in English. Talk to the owner in Polish unless they write in
   another language.
-- The flagship project is ZBOŻOWA, the owner's own grain coffee brand
-  (Instagram: @zbozowakawa).
+- Keep the two current projects distinct: Who Gets the Airtime? (academic research) and ZBOŻOWA (grain coffee entrepreneurship). Each has its own page and visual identity.
 
 ## How the site works
 
@@ -26,6 +25,8 @@ Plain static site. No framework, no build step, no dependencies.
 | `styles.css` | Colors, fonts, layout | Only when the owner asks to change the look |
 | `render.js` | Turns `content.js` into HTML | Only when adding a new kind of section or field |
 | `index.html` | Page skeleton, `<head>` tags | Rarely |
+| `airtime.html` | Political media research case study | Research project changes |
+| `zbozowa.html` | Dedicated coffee brand page | Coffee project changes |
 | `assets/` | Images (and a PDF CV, if any) | When adding pictures or files |
 
 Rules for `content.js`:
@@ -69,11 +70,14 @@ Rules for `content.js`:
 - **Make the site visible on Google:** remove the `<meta name="robots" content="noindex">`
   line in `index.html`. Only do this when the owner asks.
 
-## Preview before publishing
+## Mandatory visual verification — every change
 
-Open `index.html` in a browser (`open index.html` on a Mac). It works without a
-server. Check the page on a narrow window too (phones). Show the owner the
-result and get an OK before publishing larger changes.
+- Before editing, inspect the current site and relevant files. After editing, check JavaScript syntax and render the changed pages in a real browser, using a local preview or a preview branch where available.
+- Inspect actual screenshots or rendered pages at desktop and mobile widths (approximately 1440 and 390 px), including light and dark mode where supported. Check spacing, typography, overflow, contrast, image loading, chart labels and values, navigation, console errors and broken links. Verify both project pages remain separate and existing content is intact.
+- Fix defects and repeat the checks. For larger changes, show the owner the proposed design and obtain approval before publishing.
+- After publishing, open the live site and each changed URL; repeat visual and navigation checks. A successful commit, HTTP response or source-code read alone is not visual verification.
+- If browser or screenshot access is unavailable, explicitly report which checks could not be completed. Never claim the appearance was verified without seeing the rendered output. Request an appropriate preview or screenshots if necessary. Do not mark the work fully verified until visual checks pass.
+- Apply the same rule to CV changes: inspect the rendered document or exported PDF before and after editing, including page breaks, typography and clickable links. Preserve layout; fix regressions and recheck.
 
 ## Publishing
 
@@ -86,7 +90,7 @@ git commit -m "Short description of the change"
 git push
 ```
 
-Then check the live site (URL is in `README.md`). If the push is rejected,
+Then check the live site at https://igor-urbaniak.github.io/ and follow the mandatory visual verification procedure above. If the push is rejected,
 run `git pull --rebase` first and push again. Never force-push.
 
 The repository must stay **public**: GitHub Pages on a free account does not
@@ -97,3 +101,12 @@ serve private repositories. Never change its visibility.
 - Don't add frameworks, build tools, npm packages or trackers. Keep it plain.
 - Don't commit secrets, passwords, home address or phone numbers.
 - Don't delete content without the owner asking for it.
+
+## Working with GitHub and Google Docs together
+
+- Use the connected GitHub integration for repository reads and authorized writes. Repository: `igor-urbaniak/igor-urbaniak.github.io`, branch `main`. Read current files and SHAs before editing, preserve unrelated changes, prefer a coherent commit, and verify the resulting branch. If access fails (403/404), distinguish missing files from missing permissions; ask the owner to authorize the integration only when necessary. Never claim a write succeeded without confirmation.
+- Use the connected Google Drive / Google Docs integration to find the folder named Aplikacja na studia and the native document Resume. The current CV has two tabs/versions; inspect both before editing. The folder also contains the presentation Who Gets the Airtime.pptx, a source for the research project. Confirm current file identity rather than assuming older CV links point to the same document.
+- Read the CV and relevant source materials before adding or revising portfolio facts. Keep dates, roles, project names and individual versus group contributions consistent. Flag contradictions to the owner rather than inventing details. Do not publish private documents, personal details or third-party names without authorization.
+- Maintain dedicated project URLs: https://igor-urbaniak.github.io/airtime.html and https://igor-urbaniak.github.io/zbozowa.html. Keep original assets and adapt research charts faithfully from the presentation, with units, denominators, sources and limitations. Do not mix the two projects.
+- When the owner requests linked CV updates, first publish and verify the destination pages. Then use native Google Docs hyperlinks on the relevant project titles or phrases in both CV versions. Make scoped edits with fresh document ranges and revision guards; preserve wording and formatting unless a change was requested. Read back the changed ranges and visually inspect the document or exported PDF. Test each hyperlink destination.
+- Finish with a Polish summary of changes, links to the affected pages and document, and an honest account of verification results, blockers and any assumptions. Do not claim completion for checks that were not performed.
