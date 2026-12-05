@@ -160,3 +160,27 @@ body:not([data-project]) { --bg:#f5f3ed; --surface:#fffdf9; --text:#242b31; --mu
 /* Existing project materials, scaled for homepage cards only. */
 .project-preview{height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid rgba(128,128,128,.25)}
 .research-preview{padding:16px 22px;background:#22394d}.project-chart{margin:0;width:100%;max-width:380px;color:#fff}.project-chart h3{font-size:12px;font-weight:600;margin:0 0 10px}.project-chart .chart-row{margin:6px 0}.project-chart .chart-label{display:flex;justify-content:space-between;font-size:11px;line-height:1.3;margin-bottom:3px}.project-chart .track{height:9px;background:#40586b;border-radius:3px;overflow:hidden}.project-chart .bar{height:9px;background:#a5c6e0;border-radius:3px}.project-chart .axis{display:flex;justify-content:space-between;font-size:10px;color:#c0d0df;margin-top:3px}.coffee-preview{background:#e9dfcc}.coffee-preview img{height:100%;max-width:100%;object-fit:contain;display:block}
+
+/* Shared editorial project cards on the homepage. */
+body:not([data-project]) #projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+body:not([data-project]) #projects>h2{grid-column:1/-1;margin-bottom:4px}
+body:not([data-project]) #projects>.card{background:var(--surface);color:var(--text);--muted:#52606b;--accent:#345a78;--tag-bg:#e8ebed;display:flex;flex-direction:column;margin:0;min-width:0}
+body:not([data-project]) #projects .project-preview{height:auto;aspect-ratio:4/3;min-height:0}
+body:not([data-project]) #projects .card-body{display:flex;flex-direction:column;flex:1;padding:18px;font-size:15px;line-height:1.55}
+body:not([data-project]) #projects .card-head{display:block}
+body:not([data-project]) #projects .card-head h3{font-size:19px;line-height:1.3}
+body:not([data-project]) #projects .period{display:block;margin-top:5px;font-size:12px}
+body:not([data-project]) #projects .role{font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin:8px 0 0}
+body:not([data-project]) #projects .tags{margin:8px 0 18px;gap:5px}
+body:not([data-project]) #projects .tags span{font-size:11px;padding:3px 8px}
+body:not([data-project]) #projects .project-cta{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+body:not([data-project]) #projects .project-cta a{text-decoration:none}
+body:not([data-project]) #projects .project-cta a:hover{text-decoration:underline}
+body:not([data-project]) #projects .research-preview{padding:10px 12px}
+.sport-preview{position:relative;background:#243e32;color:#a6c1ae}.sport-preview svg{position:absolute;width:100%;height:100%}.sport-preview-text{position:relative;display:flex;flex-direction:column;text-align:center;color:#fff;padding:12px}.sport-preview-text strong{font:700 clamp(28px,4vw,48px)/1.1 var(--font-head)}.sport-preview-text span{font-size:11px;margin-top:8px}
+#sport{scroll-margin-top:90px}
+@media(max-width:760px){body:not([data-project]) #projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){body:not([data-project]) #projects{grid-template-columns:1fr}}
+body[data-project="sport"]{--bg:#edf1ec;--surface:#fff;--text:#213329;--muted:#506358;--line:#cbd6cc;--accent:#28573c;--tag-bg:#e2ebe3}
+.sport-hero{padding:48px 0 28px}.sport-hero h1{font:700 clamp(36px,6vw,60px)/1.1 var(--font-head);margin:12px 0}.sport-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.sport-stat{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:18px}.sport-stat strong{font:700 32px var(--font-head);display:block}.sport-stat span{font-size:14px;color:var(--muted)}.sport-photo{margin:0}.sport-photo img{width:100%;height:auto;display:block;border-radius:var(--radius)}.sport-photo figcaption{font-size:13px;color:var(--muted);margin:8px 0}.sport-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.sport-table{border-collapse:collapse;width:100%;font-size:15px}.sport-table th,.sport-table td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}.sport-table th{color:var(--muted)}.sport-source-list{font-size:14px;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){body[data-project="sport"]{--bg:#17231c;--surface:#202f26;--text:#eff4ef;--muted:#b6c7ba;--line:#3a5142;--accent:#b4d7bb;--tag-bg:#2e4335}}
