@@ -16,7 +16,7 @@ window.SITE = {
   name: "Igor Urbaniak",
 
   // Jedno zdanie pod imieniem.
-  tagline: "High school student from Poland and founder of ZBOŻOWA, a small grain coffee brand. Curious about how media shapes what people buy, believe and share.",
+  tagline: "High school student from Warsaw interested in politics, international relations, media and entrepreneurship.",
 
   location: "Poland",
 
@@ -25,7 +25,7 @@ window.SITE = {
 
   links: [
     { label: "Instagram (ZBOŻOWA)", url: "https://www.instagram.com/zbozowakawa/" },
-    { label: "GitHub", url: "https://github.com/igorurba66" },
+    { label: "GitHub", url: "https://github.com/igor-urbaniak" },
     // { label: "LinkedIn", url: "https://www.linkedin.com/in/..." },
   ],
 
@@ -38,14 +38,16 @@ window.SITE = {
 
   // Projekty. Najważniejszy na górze.
   projects: [
+    { title: "Who gets the airtime?", period: "Oct–Nov 2023", role: "Academic research", summary: "A group study of political representation in four Polish evening news programmes after the 2023 parliamentary election.", page: "airtime.html", tags: ["Political communication", "Media analysis", "Research"] },
     {
       title: "ZBOŻOWA",
+      page: "zbozowa.html",
       logo: "assets/zbozowa-logo.jpg",
-      period: "2025 to now", // TODO: sprawdź, od kiedy działa ZBOŻOWA
-      role: "Founder",
+      period: "Nov 2025 – May 2026", // TODO: sprawdź, od kiedy działa ZBOŻOWA
+      role: "Co-founder, Media and Design Manager",
       // Opis dla czytelnika, który nie zna polskiego: tłumaczymy nazwę, hasło i smaki.
       summary:
-        "ZBOŻOWA (say \u201czbo-ZHO-va\u201d) is the grain coffee brand I started and run myself. In Poland, kawa zbo\u017cowa (\u201cgrain coffee\u201d) is a caffeine-free drink made from roasted cereals, usually seen as old-fashioned. ZBOŻOWA gives it a modern brand: bold packaging, new flavours and the slogan \u201cPRZELEJ TO!\u201d (\u201cpour it!\u201d). I sell four flavours in 250 g bags through Instagram, with online payment and next-day shipping.",
+        "ZBOŻOWA (say \u201czbo-ZHO-va\u201d) is a grain coffee brand I co-founded. In Poland, kawa zbo\u017cowa (\u201cgrain coffee\u201d) is a caffeine-free drink made from roasted cereals, usually seen as old-fashioned. ZBOŻOWA gives it a modern brand: bold packaging, new flavours and the slogan \u201cPRZELEJ TO!\u201d (\u201cpour it!\u201d). The brand offered four flavours in 250 g bags through Instagram, with online payment and next-day shipping.",
       // TODO: dlaczego zacząłeś ZBOŻOWĄ? Jedno zdanie własnymi słowami, dopisz na końcu opisu wyżej.
       highlights: [
         "Created the brand, the packaging design and four flavours: Classic, Chocolate, Cinnamon and Vanilla.",
@@ -95,6 +97,6 @@ window.SITE = {
 
   languages: [
     { name: "Polish", level: "Native" },
-    { name: "English", level: "Fluent" }, // TODO: sprawdź poziom, np. "C1 (IELTS 7.5)"
+    { name: "English", level: "B2" }, // TODO: sprawdź poziom, np. "C1 (IELTS 7.5)"
   ],
 };
