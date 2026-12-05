@@ -1,0 +1,107 @@
+// Builds the page from window.SITE (content.js). Content changes never need edits here.
+(function () {
+  const site = window.SITE || {};
+
+  const esc = (value) =>
+    String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const has = (value) => (Array.isArray(value) ? value.length > 0 : Boolean(value && String(value).trim()));
+  const linkList = (links) =>
+    (links || [])
+      .filter((l) => l && l.url)
+      .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || l.url)}</a>`)
+      .join("");
+
+  document.documentElement.lang = site.lang || "en";
+  document.title = site.name ? `${site.name}, portfolio` : "Portfolio";
+
+  document.getElementById("brand").textContent = site.name || "";
+  document.getElementById("name").textContent = site.name || "";
+  document.getElementById("tagline").textContent = site.tagline || "";
+
+  const meta = [];
+  if (has(site.location)) meta.push(`<span>${esc(site.location)}</span>`);
+  if (has(site.email)) meta.push(`<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`);
+  const heroLinks = linkList(site.links);
+  document.getElementById("meta").innerHTML = meta.join("") + heroLinks;
+
+  const sections = [];
+
+  if (has(site.about)) {
+    sections.push({
+      id: "about",
+      title: "About",
+      html: site.about.map((p) => `<p>${esc(p)}</p>`).join(""),
+    });
+  }
+
+  if (has(site.projects)) {
+    sections.push({
+      id: "projects",
+      title: "Projects",
+      html: site.projects
+        .map(
+          (p) => `
+        <article class="card">
+          ${has(p.image) ? `<img class="card-image" src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ""}
+          <div class="card-body">
+            <div class="card-head">
+              <h3>${has(p.logo) ? `<img class="logo" src="${esc(p.logo)}" alt="">` : ""}${esc(p.title)}</h3>
+              <span class="period">${esc(p.period)}</span>
+            </div>
+            ${has(p.role) ? `<p class="role">${esc(p.role)}</p>` : ""}
+            ${has(p.summary) ? `<p>${esc(p.summary)}</p>` : ""}
+            ${has(p.highlights) ? `<ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+            ${has(p.tags) ? `<p class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
+            ${has(p.gallery) ? `<div class="gallery">${p.gallery
+              .filter((g) => g && g.src)
+              .map((g) => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption || p.title)}" loading="lazy">${has(g.caption) ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`)
+              .join("")}</div>` : ""}
+            ${has(p.links) ? `<p class="links">${linkList(p.links)}</p>` : ""}
+          </div>
+        </article>`
+        )
+        .join(""),
+    });
+  }
+
+  if (has(site.experience)) {
+    sections.push({
+      id: "experience",
+      title: "Experience",
+      html: `<ol class="timeline">${site.experience
+        .map(
+          (e) => `
+        <li>
+          <div class="card-head">
+            <h3>${esc(e.title)}${has(e.org) ? ` <span class="org">${esc(e.org)}</span>` : ""}</h3>
+            <span class="period">${esc(e.period)}</span>
+          </div>
+          ${has(e.description) ? `<p>${esc(e.description)}</p>` : ""}
+        </li>`
+        )
+        .join("")}</ol>`,
+    });
+  }
+
+  if (has(site.skills) || has(site.languages)) {
+    const skills = (site.skills || [])
+      .map((s) => `<div class="skill-group"><h3>${esc(s.group)}</h3><p class="tags">${(s.items || []).map((i) => `<span>${esc(i)}</span>`).join("")}</p></div>`)
+      .join("");
+    const languages = has(site.languages)
+      ? `<div class="skill-group"><h3>Languages</h3><ul class="plain">${site.languages
+          .map((l) => `<li><strong>${esc(l.name)}</strong>${has(l.level) ? `, ${esc(l.level)}` : ""}</li>`)
+          .join("")}</ul></div>`
+      : "";
+    sections.push({ id: "skills", title: "Skills", html: `<div class="skills">${skills}${languages}</div>` });
+  }
+
+  document.getElementById("sections").innerHTML = sections
+    .map((s) => `<section class="section" id="${s.id}"><h2>${s.title}</h2>${s.html}</section>`)
+    .join("");
+  document.getElementById("nav").innerHTML = sections.map((s) => `<a href="#${s.id}">${s.title}</a>`).join("");
+
+  const footer = [];
+  if (has(site.email)) footer.push(`<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`);
+  footer.push(`<span>${esc(site.name || "")} ${new Date().getFullYear()}</span>`);
+  document.getElementById("footer").innerHTML = footer.join("");
+})();

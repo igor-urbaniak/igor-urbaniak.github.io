@@ -1,0 +1,100 @@
+// =====================================================================
+//  CAŁA TREŚĆ STRONY JEST TUTAJ. To jedyny plik, który zwykle zmieniasz.
+//  All site content lives here. This is normally the only file to edit.
+//
+//  Zasady / rules:
+//  - Tekst w cudzysłowie "..." możesz zmieniać dowolnie.
+//  - Pusta lista [] albo pusty tekst "" ukrywa daną sekcję na stronie.
+//  - Zdjęcia wrzucaj do folderu assets/ i wpisuj ścieżkę, np. "assets/zbozowa.jpg".
+//  - Linie zaczynające się od // to notatki. Nie widać ich na stronie.
+// =====================================================================
+
+window.SITE = {
+  // Język strony (en albo pl). Strona jest po angielsku, bo kierunki na UvA są po angielsku.
+  lang: "en",
+
+  name: "Igor Urbaniak",
+
+  // Jedno zdanie pod imieniem.
+  tagline: "High school student from Poland and founder of ZBOŻOWA, a small grain coffee brand. Curious about how media shapes what people buy, believe and share.",
+
+  location: "Poland",
+
+  // Mail jest widoczny na stronie. Zostaw "" żeby ukryć.
+  email: "urbaniakigor@icloud.com",
+
+  links: [
+    { label: "Instagram (ZBOŻOWA)", url: "https://www.instagram.com/zbozowakawa/" },
+    { label: "GitHub", url: "https://github.com/igorurba66" },
+    // { label: "LinkedIn", url: "https://www.linkedin.com/in/..." },
+  ],
+
+  // Krótko o sobie. Każdy element listy to osobny akapit.
+  about: [
+    // TODO: napisz 2 do 3 zdań o sobie własnymi słowami.
+    "I am a high school student from Poland. I like building small things and watching how people react to them: a brand, a short video, a product someone actually pays for.",
+    "This page collects the projects and experiences I am most proud of.",
+  ],
+
+  // Projekty. Najważniejszy na górze.
+  projects: [
+    {
+      title: "ZBOŻOWA",
+      logo: "assets/zbozowa-logo.jpg",
+      period: "2025 to now", // TODO: sprawdź, od kiedy działa ZBOŻOWA
+      role: "Founder",
+      // Opis dla czytelnika, który nie zna polskiego: tłumaczymy nazwę, hasło i smaki.
+      summary:
+        "ZBOŻOWA (say \u201czbo-ZHO-va\u201d) is the grain coffee brand I started and run myself. In Poland, kawa zbo\u017cowa (\u201cgrain coffee\u201d) is a caffeine-free drink made from roasted cereals, usually seen as old-fashioned. ZBOŻOWA gives it a modern brand: bold packaging, new flavours and the slogan \u201cPRZELEJ TO!\u201d (\u201cpour it!\u201d). I sell four flavours in 250 g bags through Instagram, with online payment and next-day shipping.",
+      // TODO: dlaczego zacząłeś ZBOŻOWĄ? Jedno zdanie własnymi słowami, dopisz na końcu opisu wyżej.
+      highlights: [
+        "Created the brand, the packaging design and four flavours: Classic, Chocolate, Cinnamon and Vanilla.",
+        "Market it with short Instagram videos (reels) in which I present the product myself, in Polish.",
+        "Set up online ordering and payments, and pack and ship orders myself.",
+        // TODO: dodaj konkretne liczby, np. ile paczek sprzedałeś, ilu klientów, ile wyświetleń mają rolki.
+        // TODO: czego się nauczyłeś? Co zrobiłbyś inaczej?
+      ],
+      tags: ["Entrepreneurship", "Branding", "Packaging design", "Short-form video"],
+      image: "",
+      // Galeria zdjęć pod projektem. Pliki są w assets/. Są to zrzuty z Instagrama w niskiej
+      // rozdzielczości: podmień je na oryginały, jeśli je masz (te same nazwy plików).
+      gallery: [
+        { src: "assets/zbozowa-reel.jpg", caption: "Reel: ZBOŻOWA mixed with chai" },
+        { src: "assets/zbozowa-klasyk.jpg", caption: "Klasyk (Classic)" },
+        { src: "assets/zbozowa-czekolada.jpg", caption: "Czekolada (Chocolate)" },
+        { src: "assets/zbozowa-cynamon.jpg", caption: "Cynamon (Cinnamon)" },
+        { src: "assets/zbozowa-wanilia.jpg", caption: "Wanilia (Vanilla)" },
+      ],
+      links: [{ label: "ZBOŻOWA on Instagram (in Polish)", url: "https://www.instagram.com/zbozowakawa/" }],
+    },
+    // Wzór kolejnego projektu (usuń // na początku linii, żeby go włączyć):
+    // {
+    //   title: "Nazwa projektu",
+    //   period: "2024",
+    //   role: "Twoja rola",
+    //   summary: "Jedno lub dwa zdania, o co chodziło.",
+    //   highlights: ["Co konkretnie zrobiłeś", "Jaki był efekt"],
+    //   tags: ["Media"],
+    //   image: "",
+    //   gallery: [],
+    //   links: [],
+    // },
+  ],
+
+  // Doświadczenie: praca, wolontariat, szkoła, konkursy, wymiany.
+  experience: [
+    // TODO: dodaj swoje doświadczenia, np.:
+    // { title: "Volunteer", org: "Nazwa organizacji", period: "2024", description: "Co robiłeś." },
+  ],
+
+  // Umiejętności pogrupowane tematycznie.
+  skills: [
+    { group: "Media", items: ["Instagram content", "Branding"] },
+    // TODO: dodaj np. { group: "Tools", items: ["Canva", "CapCut"] },
+  ],
+
+  languages: [
+    { name: "Polish", level: "Native" },
+    { name: "English", level: "Fluent" }, // TODO: sprawdź poziom, np. "C1 (IELTS 7.5)"
+  ],
+};
