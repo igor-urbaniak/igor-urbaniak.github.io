@@ -68,11 +68,8 @@
 
   if (!document.body.dataset.project && site.sport) {
     const s = site.sport;
-    sections.push({
-      id: "sport",
-      title: "Sport",
-      html: `<article class="card"><div class="card-body"><div class="card-head"><h3>${esc(s.title)}</h3><span class="period">${esc(s.period)}</span></div><p>${esc(s.summary)}</p><ul>${s.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul><p class="links">${linkList(s.links)}</p></div></article>`
-    });
+    const projects = sections.find(section => section.id === "projects");
+    if (projects) projects.html += `<article id="sport" class="card"><div class="card-body"><div class="card-head"><h3>${esc(s.title)}</h3><span class="period">${esc(s.period)}</span></div><p>${esc(s.summary)}</p><ul>${s.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul><p class="links">${linkList(s.links)}</p></div></article>`;
   }
 
   if (!document.body.dataset.project && has(site.experience)) {
