@@ -69,6 +69,7 @@ window.SITE = {
       ],
       links: [{ label: "ZBOŻOWA on Instagram (in Polish)", url: "https://www.instagram.com/zbozowakawa/" }],
     },
+    { title: "Your Lawyer", period: "2023–2024", role: "Co-Founder & Concept Lead", summary: "A LegalTech startup concept I initiated at the age of 15, exploring how digital platforms could simplify access to professional legal services.", page: "your-lawyer.html", logo: "assets/your-lawyer.svg", tags: ["Entrepreneurship", "LegalTech", "Product concept", "Business strategy"] },
     // Wzór kolejnego projektu (usuń // na początku linii, żeby go włączyć):
     // {
     //   title: "Nazwa projektu",
