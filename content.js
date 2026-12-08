@@ -124,6 +124,6 @@ window.SITE = {
 
   languages: [
     { name: "Polish", level: "Native" },
-    { name: "English", level: "B2" }, // TODO: sprawdź poziom, np. "C1 (IELTS 7.5)"
+    { name: "English", level: "B2+" }, // TODO: sprawdź poziom, np. "C1 (IELTS 7.5)"
   ],
 };
