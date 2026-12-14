@@ -32,5 +32,30 @@
   <!-- Treść strony: content.js. Wygląd: styles.css. Logika: render.js. -->
   <script src="content.js?v=20261208-cover2"></script>
   <script src="render.js?v=20261208-cover2"></script>
+  <template id="letters-card">
+    <article id="recommendations" class="card" style="scroll-margin-top:90px;position:relative">
+      <div class="project-preview" aria-hidden="true" style="background:#dce7e6">
+        <svg viewBox="0 0 320 240" width="100%" height="100%">
+          <g transform="rotate(-10 160 120)"><rect x="88" y="35" width="143" height="180" rx="4" fill="#709594"/></g>
+          <g transform="rotate(6 160 120)">
+            <rect x="91" y="27" width="143" height="180" rx="4" fill="#fffdf7"/>
+            <text x="109" y="102" font-family="Georgia,serif" font-size="82" fill="#205754">“</text>
+            <path d="M111 104h103m-103 13h103m-103 13h78m-78 13h92" stroke="#92aaa9" stroke-width="3"/>
+            <path d="M156 180q26-45 12-10t12-2q-8 22 10 5t-3 6l28-6" fill="none" stroke="#215554" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-head"><h3>Recommendations</h3></div>
+        <p class="role">Teachers’ letters</p>
+        <p>My teachers’ perspectives on my work, interests and development at school.</p>
+        <p class="project-cta"><a href="recommendations.html">View recommendations →</a></p>
+      </div>
+    </article>
+  </template>
+  <style>#recommendations a::after{content:"";position:absolute;inset:0}#recommendations:focus-within{outline:2px solid var(--accent)}</style>
+  <script>
+    document.getElementById("projects")?.append(document.getElementById("letters-card").content.cloneNode(true));
+  </script>
 </body>
 </html>
